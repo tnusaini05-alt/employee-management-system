@@ -8,6 +8,8 @@ function App() {
   });
 
   const [search, setSearch] = useState("");
+  const [editId, setEditId] = useState(null);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [department, setDepartment] = useState("");
@@ -20,23 +22,64 @@ function App() {
       return;
     }
 
-    const newEmployee = {
-      id: Date.now(),
-      name,
-      email,
-      department,
-    };
+    if (editId) {
+      setEmployees(
+        employees.map((employee) =>
+          employee.id === editId
+            ? {
+                ...employee,
+                name,
+                email,
+                department,
+              }
+            : employee
+        )
+      );
 
-    setEmployees([...employees, newEmployee]);
+      setEditId(null);
+    } else {
+      const newEmployee = {
+        id: Date.now(),
+        name,
+        email,
+        department,
+        status: "Active",
+      };
+
+      setEmployees([...employees, newEmployee]);
+    }
 
     setName("");
     setEmail("");
     setDepartment("");
   };
 
+  const editEmployee = (employee) => {
+    setName(employee.name);
+    setEmail(employee.email);
+    setDepartment(employee.department);
+    setEditId(employee.id);
+  };
+
   const deleteEmployee = (id) => {
     setEmployees(
       employees.filter((employee) => employee.id !== id)
+    );
+  };
+
+  const toggleStatus = (id) => {
+    setEmployees(
+      employees.map((employee) =>
+        employee.id === id
+          ? {
+              ...employee,
+              status:
+                employee.status === "Active"
+                  ? "Inactive"
+                  : "Active",
+            }
+          : employee
+      )
     );
   };
 
@@ -57,17 +100,29 @@ function App() {
 
         <div className="card">
           <h3>Departments</h3>
-          <h2>4</h2>
+          <h2>
+            {new Set(
+              employees.map((emp) => emp.department)
+            ).size}
+          </h2>
         </div>
 
         <div className="card">
           <h3>Active Employees</h3>
-          <h2>{employees.length}</h2>
+          <h2>
+            {
+              employees.filter(
+                (emp) => emp.status === "Active"
+              ).length
+            }
+          </h2>
         </div>
       </div>
 
       <div className="form-section">
-        <h2>Add Employee</h2>
+        <h2>
+          {editId ? "Edit Employee" : "Add Employee"}
+        </h2>
 
         <form onSubmit={addEmployee}>
           <input
@@ -95,7 +150,11 @@ function App() {
             <option>Marketing</option>
           </select>
 
-          <button type="submit">Add Employee</button>
+          <button type="submit">
+            {editId
+              ? "Update Employee"
+              : "Add Employee"}
+          </button>
         </form>
       </div>
 
@@ -116,6 +175,7 @@ function App() {
               <th>Name</th>
               <th>Email</th>
               <th>Department</th>
+              <th>Status</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -132,8 +192,33 @@ function App() {
                   <td>{employee.name}</td>
                   <td>{employee.email}</td>
                   <td>{employee.department}</td>
+                  <td>{employee.status}</td>
+
                   <td>
                     <button
+                      type="button"
+                      className="edit"
+                      onClick={() =>
+                        editEmployee(employee)
+                      }
+                    >
+                      Edit
+                    </button>
+
+                    <button 
+                      type="button"
+                      className="active"
+                      onClick={() =>
+                        toggleStatus(employee.id)
+                      }
+                    >
+                      {employee.status === "Active"
+                        ? "Deactivate"
+                        : "Activate"}
+                    </button>
+
+                    <button
+                      type="button"
                       className="delete-btn"
                       onClick={() =>
                         deleteEmployee(employee.id)

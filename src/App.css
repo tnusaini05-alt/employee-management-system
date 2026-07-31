@@ -18,12 +18,12 @@ body{
 h1{
   text-align:center;
   margin-top:20px;
-  color:#333;
+  color:#333333;
 }
 
 .subtitle{
   text-align:center;
-  color:#666;
+  color:#666666f0;
   margin-top:10px;
 }
 
@@ -35,26 +35,26 @@ h1{
 }
 
 .card{
-  background:white;
+  background:rgba(245, 242, 242, 0.68);
   padding:25px;
   border-radius:15px;
   text-align:center;
-  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  box-shadow:0 4px 10px rgba(0, 0, 0, 0.813);
 }
 
 .card h3{
-  color:#555;
+  color:#180202;
   margin-bottom:10px;
 }
 
 .card h2{
-  color:#060b18ac;
+  color:#060b18dc;
 }.form-section{
   background:white;
   padding:25px;
   border-radius:15px;
   margin-top:30px;
-  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  box-shadow:0 4px 10px rgba(0, 0, 0, 0.897);
 }
 
 .form-section h2{
@@ -70,7 +70,7 @@ h1{
 .form-section input,
 .form-section select{
   padding:12px;
-  border:1px solid #ddd;
+  border:1px solid #0e0505;
   border-radius:10px;
   flex:1;
 }
@@ -87,11 +87,11 @@ h1{
 .form-section button:hover{
   opacity:0.9;
 }.employee-list{
-  background:white;
+  background:rgba(8, 4, 4, 0.018);
   padding:25px;
   border-radius:15px;
   margin-top:30px;
-  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  box-shadow:0 4px 10px rgba(0, 0, 0, 0.826);
 }
 
 .employee-list h2{
@@ -105,19 +105,19 @@ table{
 
 th,
 td{
-  border:1px solid #ddd;
+  border:1px solid #0f05055d;
   padding:12px;
   text-align:center;
   
 }
 
 th{
-  background:#050a155d;
+  background:#050a1579;
   color:white;
 }
 
 .delete-btn{
-  background:rgba(255, 0, 0, 0.347);
+  background:rgba(255, 0, 0, 0.733);
   color:white;
   border:none;
   padding:8px 12px;
@@ -130,4 +130,32 @@ th{
   margin-bottom:20px;
   border:1px solid #ddd;
   border-radius:10px;
+}
+.edit{
+  background-color:grey;
+  border-radius:6px;
+   padding:8px 12px;
+    cursor:pointer;
+      border:none;
+      margin: 5px;
+
+}
+.active{
+   background-color:rgba(0, 128, 0, 0.429);
+  border-radius:6px;
+   padding:8px 12px;
+    cursor:pointer;
+      border:none;
+      margin: 5px;
+
+
+}
+.active {
+  color: green;
+  font-weight: bold;
+}
+
+.inactive {
+  color: red;
+  font-weight: bold;
 }
